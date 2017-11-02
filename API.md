@@ -1,1 +1,283 @@
-API
+### Introduction
+The Bridge SDK (*starting from version 1.0.0) allows to be accessed via API calls to a developer DLL (for C++ projects). By using the developer DLL your application will act as a client and the Bridge runtime will act as a server. The API allows a various set of configurations and settings. 
+
+Here is an overview of the different functionalities which are exposed in API v1.1.0:
+
+#### list of functions:
+* Init
+* Shutdown
+
+* Keyboard layer functions:
+* SetKeyboardVisibility
+* GetKeyboardStatus
+* GetSupportedKeyboards
+* SetSkin
+
+* Hands layer functions:
+* SetHandsVisibility
+* SetHandsColor
+* SetHandsRepresentationMode
+* SetHandsSegmentationThreshold
+* SetHandsOpacity
+* GetHandsStatus
+* SendIPMessage
+
+### Foreword on API usage
+
+#### Background architecture
+
+The SDK is still under development and in the coming releases we will expose a notification mechanism allowing your application to know when some setting has been changed as well as letting the other clients know about changes happening from your app. For now polling the keyboard and hands status has to be done manually by your application. In other terms we encourage you to update (via GetHandsStatus and GetKeyboardStatus) your internal state variables before issuing any API call. 
+#### Return Values
+The interface is based on C++ enums which represent server responses (i.e. error codes) and predefined variables like the different hands representation modes that are available. Each API call will use its own enum, so for example: 
+<br/>
+if the SetHandsColor call returns: 
+`ESetHandsColorErrorCode::INVALID_INPUT`
+it will have a different meaning than if SetHandsRepresentationMode returns: 
+`ESetHandsRepresentationModeErrorCode::INVALID_INPUT`
+You can find all the enums in the “BridgeEnums.h” header file.
+
+#### Error codes
+There are some error codes which always mean the same thing and for the sake of readability, we will list them here and only detail the exceptions in the remainder of this document.
+
+`SUCCESS`: The operation ended as expected  
+`INIT_REQUIRED`: You need to call the “Init” function first.  
+`NO_CONNECTION`: We could not connect to the Bridge runtime. Try restarting the Bridge application.  
+`FAILURE`: The message sent by the developer DLL was not containing the right kind of information and was rejected by the server. This should never happen so please let us know.  
+`INVALID_SERVER_RESPONSE`: There was an internal error on the server side. This should never happen so please let us know. You should not assume the operation to have terminated successfully.
+
+### API functions description
+#### Init
+Function prototype: EInitErrorCode Init(void)
+
+Description: To be called (MANDATORY) to start a session and will initialize the communication channel with the Bridge runtime. This call is mandatory if the app wants to interact with the runtime for subsequents calls.
+
+Returns one of the following EInitErrorCode values:
+
+SUCCESS
+FAILURE
+NO_CONNECTION
+INVALID_SERVER_RESPONSE
+
+
+
+#### Shutdown
+Function prototype: EShutdownErrorCode Shutdown(void)
+
+Description: to be called to end an API session. This will not stop the Bridge runtime, but only unregister your application. If you want to connect to the runtime again after having called Shutdown, you will have to call Init again.
+
+Returns one of the following EShutdownErrorCode values:
+
+
+SUCCESS
+FAILURE
+NO_CONNECTION
+INVALID_SERVER_RESPONSE
+
+
+
+
+
+#### Set Keyboard Visibility
+Function prototype: ESetKeyboardVisibilityErrorCode SetKeyboardVisibility(bool visible)
+
+Description: Enables or disables the keyboard in the VR environment.
+
+Returns one of the following ESetKeyboardVisibilityErrorCode values:
+
+SUCCESS
+INIT_REQUIRED
+NO_CONNECTION
+INVALID_SERVER_RESPONSE
+FAILURE
+
+
+#### Get Keyboard Status
+Function prototype: EGetKeyboardStatusErrorCode GetKeyboardStatus (KeyboardStatus* ks)
+
+Description: In case of success, populate fields in the KeyboardStatus struct which you provided as an argument with the following fields:
+
+isVisible  (bool)
+pairedTrackerID (string)
+
+struct KeyboardStatus 
+{	bool isVisible = false;	
+string pairedTrackerID = "";}
+;
+
+Returns one of the following EGetKeyboardStatusErrorCode values:
+
+SUCCESS
+INIT_REQUIRED
+NO_CONNECTION
+INVALID_SERVER_RESPONSE
+INVALID_INPUT: You did not provide a valid pointer to a KeyboardStatus struct (applies to C++ interface).
+FAILURE
+
+
+#### Get Supported Keyboards
+Function prototype: EGetSupportedKeyboardsErrorCode GetSupportedKeyboards(SupportedKeyboards* sk)
+
+Description: Returns a struct that contains list of currently supported keyboards and a list of their respectively available skins’ names.
+
+struct Skin
+{	string name;
+};
+
+struct Keyboard
+{	string name;	
+vector<Skin> skins;
+};
+
+struct SupportedKeyboards 
+{	
+vector<Keyboard> keyboards;
+};
+Returns one of the following EGetSupportedKeyboardsErrorCode values:
+
+SUCCESS
+INIT_REQUIRED
+NO_CONNECTION
+INVALID_SERVER_RESPONSE
+FAILURE
+
+#### SetSkin
+Function prototype: ESetSkinErrorCode SetSkin(string  skinName)
+
+Description: Tries to set the keyboard skin given the name you provided.
+
+The list of available skins with their identifier (i.e. unique skin name) is available in section 5.5.
+
+Returns one of the following ESetSkinErrorCode values:
+
+SUCCESS
+INIT_REQUIRED
+NO_CONNECTION
+INVALID_SERVER_RESPONSE
+INVALID_INPUT: The name you provided did not correspond to any available skins.
+FAILURE
+
+#### Set Hands Visibility
+Function prototype: ESetHandsVisibilityErrorCode SetHandsVisibility(bool visible)
+
+Description: Enables or disables the hands overlay in the VR environment.
+
+Returns one of the following ESetHandsVisibilityErrorCode values:
+
+SUCCESS
+INIT_REQUIRED
+NO_CONNECTION
+INVALID_SERVER_RESPONSE
+FAILURE
+
+
+#### Set Hands Color
+Function prototype: ESetHandsColorErrorCode SetHandsColor(EHandsRepresentationMode mode, int R, int G, int B)
+
+Description: Set the color of the shading we apply to the hands for the specified visualization mode. Note that not all modes will make use of this parameter (e.g. passthru).
+
+Returns one of the following ESetHandsColorErrorCode values:
+
+SUCCESS
+INIT_REQUIRED
+NO_CONNECTION
+INVALID_INPUT: Would happen if the hands representation mode you passed as a parameter is not supported or if one of the color component is not within the [0-255] range.
+INVALID_SERVER_RESPONSE
+FAILURE
+
+#### Set Hands Representation Mode
+Function prototype: ESetHandsRepresentationModeErrorCode SetHandsRepresentationMode(EHandsRepresentationMode mode)
+
+Description: sets a predefined visibility mode for the hands from the EHandsRepresentationMode enum:
+SEETHRU: full see through, no hand segmentation
+HANDS_SEGMENTATION: shaded (i.e. tinted) view of segmented hands
+ALTERNATIVE_SEGMENTATION: Perform a segmentation of the hands using another method (experimental).
+
+
+Returns one of the following ESetHandsRepresentationModeErrorCode values:
+
+SUCCESS
+INIT_REQUIRED
+NO_CONNECTION
+INVALID_INPUT: Would happen if the hands representation mode you passed as a parameter is not supported.
+INVALID_SERVER_RESPONSE
+FAILURE
+
+
+#### Set Hands Segmentation Threshold
+Function prototype: ESetHandsSegmentationThresholdErrorCode SetHandsSegmentationThreshold(EHandsRepresentationMode mode, float segmentationThreshold)
+
+Description: Set the value of the threshold we use segmenting the hands for the specified visualization mode. It refers to the “hands visibility” slider in our GUI, but the scale is inverted. The larger the segmentation threshold, the less visible the hands.
+Note that not all modes will make use of this parameter (e.g. passthru).
+
+Parameters:
+segmentationThreshold: Goes from 0.0 (lets everything pass through) to 1.0 (most aggressive segmentation)
+
+Returns one of the following ESetHandsSegmentationThresholdErrorCode values:
+
+SUCCESS
+INIT_REQUIRED
+NO_CONNECTION
+INVALID_INPUT: Would happen if the hands representation mode you passed as a parameter is not supported or if the threshold is not within the [0-1] range.
+INVALID_SERVER_RESPONSE
+FAILURE
+
+
+
+#### Set Hands Opacity
+Function prototype: ESetHandsOpacityErrorCode SetHandsOpacity(EHandsRepresentationMode mode, float opacityLevel)
+
+Description: Set the opacity level of the hands for the specified visualization mode. It refers to the “hands transparency” slider in our GUI, but the scale is inverted. The larger the opacity level, the more opaque the hands.
+
+Parameters:
+opacityLevel: Goes from 0.0 (0% opaque) to 1.0 (100% opaque)
+
+Note that not all modes will make use of this parameter (e.g. passthru).
+
+Returns one of the following ESetHandsOpacityErrorCode values:
+
+SUCCESS
+INIT_REQUIRED
+NO_CONNECTION
+INVALID_INPUT: Would happen if the hands representation mode you passed as a parameter is not supported or if the opacity level is not within the [0-1] range.
+INVALID_SERVER_RESPONSE
+FAILURE
+
+
+
+#### Get Hands Status
+Function prototype: EGetHandsStatusErrorCode GetHandsStatus (HandsStatus* hs)
+
+Description: In case of success, populate fields in the HandsStatus struct which you provided as an argument with the following fields:
+
+isVisible  (bool)
+handsMode (EHandsRepresentationMode)
+colorR, colorG, colorB (int within the [0-255] range)
+opacityLevel (float within the [0-1] range)
+segmentationThreshold (float within the [0-1] range)
+handTintOffset (int within the [-90, 90] range, this field should only be read when the handsMode variable is set to ALTERNATIVE_SEGMENTATION).
+
+Returns one of the following EGetHandsStatusErrorCode values:
+
+SUCCESS
+INIT_REQUIRED
+NO_CONNECTION
+INVALID_SERVER_RESPONSE
+INVALID_INPUT: You did not provide a valid pointer to a HandsStatus struct (applies to C++ interface).
+FAILURE
+
+
+#### Send Image processor Message
+Function prototype: ESendIPMessageErrorCode SendIPMessage(EIPMessages message)
+
+Description: Send to the image processor module one of the following message as listed in the EIPMessages enum. For now, all messages only affect the ALTERNATIVE_SEGMENTATION hand mode. One message is to trigger an update of the internal hand model based on the current segmentation and the other is to reset the parameters to their default values.
+
+Parameters:
+message: An enumerator from the EIPMessages enum.
+
+Returns one of the following ESendIPMessageErrorCode values:
+
+SUCCESS
+INIT_REQUIRED
+NO_CONNECTION
+INVALID_SERVER_RESPONSE
+FAILURE
