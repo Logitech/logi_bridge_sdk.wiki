@@ -1,11 +1,12 @@
 
 ### Do I need to install anything?
-Yes, you can download the latest version of BRIDGE software here (https://github.com/Logitech/logi_bridge_sdk/tree/master/installer). Decompress the zip file to a folder of your choice and run `LogitechG_Bridge.exe` in the main folder. To uninstall the software, simply delete the folder, as all software components are gathered here.
+* Yes, you can download the latest version of **BRIDGE software** [here](https://github.com/Logitech/logi_bridge_sdk/tree/master/installer). Decompress the zip file to any folder of your choice and run `LogitechG_Bridge.exe` in the main folder. To uninstall the software, simply delete the folder, as all software components are gathered here.
+* We also recommend to install **Logitech Gaming Software** from [our website](http://support.logitech.com/en_us/software/lgs). This will allow you to enable some advanced features.
 <br/><br/>
 ### Does this work with any other keyboards?
 For now, just the Logitech G810 Orion Spectrum is supported by this SDK.
 <br/><br/>
-### Can I get more skins for the keyboard or create my own skin for the virtual experience I’m developing? 
+### Can I get more skins or create my own skin for the virtual experience I’m developing? 
  As we’re still in development, we’ve included a few sample keyboard skins, but we are working towards opening the keyboard creation process to everyone. Feel free to get back to us with any idea/request on this topic, we would love to hear your ideas.  
 <br/><br/>
 ### What is the difference between Seethrough mode and Hands mode?
@@ -23,10 +24,10 @@ There’s a toggle switch labelled `Enable Keyboard`, on the Settings tab of the
 Yes. There’s a toggle switch, on the Settings tab of the Bridge desktop app, that allows you to turn Hands on/off. 
 <br/><br/>
 ### Will this work if I change the RGB lighting settings on my Logitech G keyboard?
-We recommend that you TURN OFF the lighting on your Logitech G keyboard by pressing the `☼ key` at the top right of your keyboard. If needed, our software has the ability to control the lighting of the keyboard automatically (requirement: have Logitech Gaming Software installed).
+We recommend that you TURN OFF the lighting on your Logitech G keyboard by pressing the `☼ key` at the top right of your keyboard. If needed, our software has the ability to control the lighting of the keyboard automatically (requirement: have Logitech Gaming Software installed, see install instructions).
 <br/><br/>
 ### How can I re-run the Bridge Setup?
-The guided VR setup can be re-run at any time via the `Configure Bridge in VR` button in the bottom of the Settings tab of the Bridge desktop app.
+The guided VR setup can be re-run at any time via the `Configure Bridge in VR` button in the bottom of the `Settings` tab of the Bridge desktop app.
 <br/><br/>
 ### I have a great idea for a feature or something I'm working on, that I want to share…
 Great! Please contact us at [supportsdk@logitech.com](supportsdk@logitech.com) or post on the forum - we would love to hear your feedback!
