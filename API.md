@@ -13,19 +13,21 @@ Here is an overview of the different functionalities which are exposed in API v1
 
 Keyboard layer functions:
 
-    SetKeyboardVisibility
     GetKeyboardStatus
+    SetKeyboardVisibility
     GetSupportedKeyboards
     SetSkin
 
 Hands layer functions:
 
+    GetHandsStatus
     SetHandsVisibility
-    SetHandsColor
     SetHandsRepresentationMode
     SetHandsSegmentationThreshold
     SetHandsOpacity
-    GetHandsStatus
+    SetHandsColor
+
+
 
 <br/>
 
@@ -85,20 +87,6 @@ Returns one of the following EShutdownErrorCode values:
 * `INVALID_SERVER_RESPONSE`
 
 
-## Set Keyboard Visibility
-Function prototype: `ESetKeyboardVisibilityErrorCode SetKeyboardVisibility(bool visible)`
-
-Description: Enables or disables the keyboard in the VR environment.
-
-Returns one of the following ESetKeyboardVisibilityErrorCode values:
-
-* `SUCCESS`
-* `INIT_REQUIRED`
-* `NO_CONNECTION`
-* `INVALID_SERVER_RESPONSE`
-* `FAILURE`
-
-
 ## Get Keyboard Status
 Function prototype: `EGetKeyboardStatusErrorCode GetKeyboardStatus (KeyboardStatus* ks)`
 
@@ -122,6 +110,20 @@ Returns one of the following `EGetKeyboardStatusErrorCode` values:
 * `NO_CONNECTION`
 * `INVALID_SERVER_RESPONSE`
 * `INVALID_INPUT` You did not provide a valid pointer to a KeyboardStatus struct (applies to C++ interface).
+* `FAILURE`
+
+
+## Set Keyboard Visibility
+Function prototype: `ESetKeyboardVisibilityErrorCode SetKeyboardVisibility(bool visible)`
+
+Description: Enables or disables the keyboard in the VR environment.
+
+Returns one of the following ESetKeyboardVisibilityErrorCode values:
+
+* `SUCCESS`
+* `INIT_REQUIRED`
+* `NO_CONNECTION`
+* `INVALID_SERVER_RESPONSE`
 * `FAILURE`
 
 
@@ -168,6 +170,35 @@ Returns one of the following `ESetSkinErrorCode` values:
 * `INVALID_INPUT` The name you provided did not correspond to any available skins.
 * `FAILURE`
 
+
+## Get Hands Status
+Function prototype: `EGetHandsStatusErrorCode GetHandsStatus (HandsStatus* hs)`
+
+Description: In case of success, populate fields in the HandsStatus struct which you provided as an argument with the following fields:
+
+    struct SupportedKeyboards
+    {
+      bool isVisible;
+      EHandsRepresentationModehandsMode;
+      int colorR;    //within the [0-255] range
+      int colorG; 
+      int colorB; 
+      float opacityLevel; //within the [0-1] range
+      float segmentationThreshold; //within the [0-1] range
+      int handTintOffset; //within the [-90, 90] range, this field should only be read when the handsMode variable is set to ALTERNATIVE_SEGMENTATION).
+    };
+    
+
+Returns one of the following `EGetHandsStatusErrorCode` values:
+
+* `SUCCESS`
+* `INIT_REQUIRED`
+* `NO_CONNECTION`
+* `INVALID_SERVER_RESPONSE`
+* `INVALID_INPUT: You did not provide a valid pointer to a HandsStatus struct (applies to C++ interface).`
+* `FAILURE`
+
+
 ## Set Hands Visibility
 Function prototype: `ESetHandsVisibilityErrorCode SetHandsVisibility(bool visible)`
 
@@ -182,20 +213,6 @@ Returns one of the following `ESetHandsVisibilityErrorCode` values:
 * `FAILURE`
 
 
-## Set Hands Color
-Function prototype: `ESetHandsColorErrorCode SetHandsColor(EHandsRepresentationMode mode, int R, int G, int B)`
-
-Description: Set the color of the shading we apply to the hands for the specified visualization mode. Note that not all modes will make use of this parameter (e.g. passthru).
-
-Returns one of the following `ESetHandsColorErrorCode` values:
-
-* `SUCCESS`
-* `INIT_REQUIRED`
-* `NO_CONNECTION`
-* `INVALID_INPUT` Would happen if the hands representation mode you passed as a parameter is not supported or if one of the color component is not within the [0-255] range.
-* `INVALID_SERVER_RESPONSE`
-* `FAILURE`
-
 ## Set Hands Representation Mode
 Function prototype: `ESetHandsRepresentationModeErrorCode SetHandsRepresentationMode(EHandsRepresentationMode mode)`
 
@@ -203,7 +220,6 @@ Description: sets a predefined visibility mode for the hands from the EHandsRepr
 * `SEETHRU` full see through, no hand segmentation
 * `HANDS_SEGMENTATION` shaded (i.e. tinted) view of segmented hands
 * `ALTERNATIVE_SEGMENTATION` Perform a segmentation of the hands using another method (experimental).
-
 
 Returns one of the following `ESetHandsRepresentationModeErrorCode` values:
 
@@ -256,31 +272,16 @@ Returns one of the following `ESetHandsOpacityErrorCode` values:
 * `INVALID_SERVER_RESPONSE`
 * `FAILURE`
 
+## Set Hands Color
+Function prototype: `ESetHandsColorErrorCode SetHandsColor(EHandsRepresentationMode mode, int R, int G, int B)`
 
+Description: Set the color of the shading we apply to the hands for the specified visualization mode. Note that not all modes will make use of this parameter (e.g. passthru).
 
-## Get Hands Status
-Function prototype: `EGetHandsStatusErrorCode GetHandsStatus (HandsStatus* hs)`
-
-Description: In case of success, populate fields in the HandsStatus struct which you provided as an argument with the following fields:
-
-    struct SupportedKeyboards
-    {
-      bool isVisible;
-      EHandsRepresentationModehandsMode;
-      int colorR;    //within the [0-255] range
-      int colorG; 
-      int colorB; 
-      float opacityLevel; //within the [0-1] range
-      float segmentationThreshold; //within the [0-1] range
-      int handTintOffset; //within the [-90, 90] range, this field should only be read when the handsMode variable is set to ALTERNATIVE_SEGMENTATION).
-    };
-    
-
-Returns one of the following `EGetHandsStatusErrorCode` values:
+Returns one of the following `ESetHandsColorErrorCode` values:
 
 * `SUCCESS`
 * `INIT_REQUIRED`
 * `NO_CONNECTION`
+* `INVALID_INPUT` Would happen if the hands representation mode you passed as a parameter is not supported or if one of the color component is not within the [0-255] range.
 * `INVALID_SERVER_RESPONSE`
-* `INVALID_INPUT: You did not provide a valid pointer to a HandsStatus struct (applies to C++ interface).`
 * `FAILURE`
