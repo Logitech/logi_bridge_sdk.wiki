@@ -2,27 +2,32 @@
 ---
 The Bridge SDK (*starting from version 1.x.x) allows to be accessed via API calls to a developer DLL (for C++ projects). By using the developer DLL your application will act as a client and the Bridge runtime will act as a server. The API allows a various set of configurations and settings. 
 
+<br/>
+
 ### list of functions
 ---
 Here is an overview of the different functionalities which are exposed in API v1.1.0:
 
-> * Init
-> * Shutdown
+    Init
+    Shutdown
 
 Keyboard layer functions:
-> * SetKeyboardVisibility
-> * GetKeyboardStatus
-> * GetSupportedKeyboards
-> * SetSkin
+
+    SetKeyboardVisibility
+    GetKeyboardStatus
+    GetSupportedKeyboards
+    SetSkin
 
 Hands layer functions:
-> * SetHandsVisibility
-> * SetHandsColor
-> * SetHandsRepresentationMode
-> * SetHandsSegmentationThreshold
-> * SetHandsOpacity
-> * GetHandsStatus
-> * SendIPMessage
+
+    SetHandsVisibility
+    SetHandsColor
+    SetHandsRepresentationMode
+    SetHandsSegmentationThreshold
+    SetHandsOpacity
+    GetHandsStatus
+
+<br/>
 
 ### Foreword on API usage
 ---
@@ -34,11 +39,9 @@ The SDK is still under development and in the coming releases we will expose a n
 The interface is based on C++ enums which represent server responses (i.e. error codes) and predefined variables like the different hands representation modes that are available. Each API call will use its own enum, so for example: 
 <br/>
 
->if the `SetHandsColor` call returns: 
->`ESetHandsColorErrorCode::INVALID_INPUT`
->it will have a different meaning than if `SetHandsRepresentationMode` returns: 
->`ESetHandsRepresentationModeErrorCode::INVALID_INPUT`
->You can find all the enums in the `“BridgeEnums.h”` header file.
+if the `SetHandsColor` call returns: `ESetHandsColorErrorCode::INVALID_INPUT` <br/>
+it will have a different meaning than if `SetHandsRepresentationMode` returns: `ESetHandsRepresentationModeErrorCode::INVALID_INPUT` <br/>
+You can find all the enums in the `“BridgeEnums.h”` header file.
 
 #### Error codes
 There are some error codes which always mean the same thing and for the sake of readability, we will list them here and only detail the exceptions in the remainder of this document.
@@ -48,6 +51,8 @@ There are some error codes which always mean the same thing and for the sake of 
 * `NO_CONNECTION`: We could not connect to the Bridge runtime. Try restarting the Bridge application.  
 * `FAILURE`: The message sent by the developer DLL was not containing the right kind of information and was rejected by the server. This should never happen so please let us know.  
 * `INVALID_SERVER_RESPONSE`: There was an internal error on the server side. This should never happen so please let us know. You should not assume the operation to have terminated successfully.
+
+<br/>
 
 ### API functions description
 ---
@@ -278,21 +283,4 @@ Returns one of the following `EGetHandsStatusErrorCode` values:
 * `NO_CONNECTION`
 * `INVALID_SERVER_RESPONSE`
 * `INVALID_INPUT: You did not provide a valid pointer to a HandsStatus struct (applies to C++ interface).`
-* `FAILURE`
-
-
-## Send Image processor Message
-Function prototype: `ESendIPMessageErrorCode SendIPMessage(EIPMessages message)`
-
-Description: Send to the image processor module one of the following message as listed in the EIPMessages enum. For now, all messages only affect the ALTERNATIVE_SEGMENTATION hand mode. One message is to trigger an update of the internal hand model based on the current segmentation and the other is to reset the parameters to their default values.
-
-Parameters:
-message: An enumerator from the `EIPMessages` enum.
-
-Returns one of the following `ESendIPMessageErrorCode` values:
-
-* `SUCCESS`
-* `INIT_REQUIRED`
-* `NO_CONNECTION`
-* `INVALID_SERVER_RESPONSE`
 * `FAILURE`
