@@ -1,6 +1,6 @@
 
 ### Do I need to install anything?
-* Yes, you can download the latest version of **BRIDGE software** [here](https://github.com/Logitech/logi_bridge_sdk/tree/master/installer). Decompress the zip file to any folder of your choice and run `LogitechG_Bridge.exe` in the main folder. To uninstall the software, simply delete the folder, as all software components are gathered here.
+* Yes, you can download the latest version of **BRIDGE software** [here](https://github.com/Logitech/logi_bridge_sdk/releases). Decompress the zip file to any folder of your choice and run `LogitechG_Bridge.exe` in the software folder. To uninstall the software, simply delete the folder, as all software components are gathered here.
 * We also recommend to install **Logitech Gaming Software** from [our website](http://support.logitech.com/en_us/software/lgs). This will allow you to enable some advanced features.
 <br/><br/>
 ### Will it take me long to get BRIDGE running?
