@@ -1,3 +1,6 @@
+### NEW: Windows's insider Builds (late January) break BridgeSDK.
+If you opted in for the WINDOWS insider builds, (some of) the latest updates that happened during the last week on January 2018 broke the  BridgeSDK release. The team is currently working on a fix, but it's not ready yet. Please be aware of the issue and hang tight, we'll get back to you ! (ie try to opt-out for the insider builds, if you can). Note that this issue does not affect MS WINDOWS's official builds.
+
 ### I'm getting a message about the Vive Camera needing to be enabled.
 If you see this message, it is because the Bridge software was not able to acquire the Vive’s HMD camera feed, which can happen for a few reasons. Try the following solutions:
 * The camera on your HTC Vive HMD may be disabled. Open SteamVR, and in the SteamVR desktop app menu, click on `Settings > Camera > Enable Camera`. Once the camera is enabled, we should be able to pick it up.
