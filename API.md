@@ -1,12 +1,12 @@
 ### Introduction
 ---
-The Bridge SDK (*starting from version 1.x.x) allows to be accessed via API calls to a developer DLL (for C++ projects). By using the developer DLL your application will act as a client and the Bridge runtime will act as a server. The API allows a various set of configurations and settings. 
+The Bridge SDK (starting from version 1.x.x) allows to be accessed via API calls to a developer DLL (for C++ projects). By using the developer DLL your application will act as a client and the Bridge runtime will act as a server. The API allows a various set of configurations and settings. 
 
 <br/>
 
 ### list of functions
 ---
-Here is an overview of the different functionalities which are exposed in API v1.1.0:
+Here is an overview of the different functionalities which are exposed in API v1.2.X:
 
     Init
     Shutdown
@@ -17,6 +17,8 @@ Keyboard layer functions:
     SetKeyboardVisibility
     GetSupportedKeyboards
     SetSkin
+    SetAllKeysLEDColor (* new in 1.2.X)
+    SetKeyLEDColor (* new in 1.2.X)
 
 Hands layer functions:
 
@@ -26,6 +28,7 @@ Hands layer functions:
     SetHandsSegmentationThreshold
     SetHandsOpacity
     SetHandsColor
+    AutoAlignFor (* new in 1.2.X)
 
 
 
@@ -60,10 +63,12 @@ There are some error codes which always mean the same thing and for the sake of 
 ---
 ## Init
 
-Function prototype: `EInitErrorCode Init(void)`
+Function prototype: `EInitErrorCode Init(string clientName)`
 
 
 Description: To be called (MANDATORY) to start a session and will initialize the communication channel with the Bridge runtime. This call is mandatory if the app wants to interact with the runtime for subsequents calls.
+
+It asks for a string parameter 'clientName' which is the name of the client asking to init the BridgeSDK.
 
 Returns one of the following EInitErrorCode values:
 
@@ -71,6 +76,7 @@ Returns one of the following EInitErrorCode values:
 * `FAILURE`
 * `NO_CONNECTION`
 * `INVALID_SERVER_RESPONSE`
+* `ALREADY_CONNECTED`
 
 
 
@@ -168,6 +174,30 @@ Returns one of the following `ESetSkinErrorCode` values:
 * `NO_CONNECTION`
 * `INVALID_SERVER_RESPONSE`
 * `INVALID_INPUT` The name you provided did not correspond to any available skins.
+* `FAILURE`
+
+## Set All Keys LED Color
+Function prototype: `ESetAllKeysLEDColorErrorCode SetAllKeysLEDColor(int r, int g, int b, int a)`
+
+Description: This allows to set a specific color for all the keys, like if the key would have a RGB LED below the key (like the real G810). This color will replace the white color on the emissive texture of the keyboard model.
+
+* `SUCCESS`
+* `INIT_REQUIRED`
+* `NO_CONNECTION`
+* `INVALID_SERVER_RESPONSE`
+* `INVALID_INPUT` you provided an invalid parameter for the color.
+* `FAILURE`
+
+## Set Key LED Color
+Function prototype: `ESetKeyLEDColorErrorCode SetKeyLEDColor(int keycode, int r, int g, int b, int a)`
+
+Description: This allows to set a specific color for a specific key, like if the key would have a RGB LED below the key (like the real G810). This color will replace the white color on the emissive texture of the keyboard model.
+
+* `SUCCESS`
+* `INIT_REQUIRED`
+* `NO_CONNECTION`
+* `INVALID_SERVER_RESPONSE`
+* `INVALID_INPUT` you provided an invalid parameter for the color or the keycode.
 * `FAILURE`
 
 
@@ -285,3 +315,19 @@ Returns one of the following `ESetHandsColorErrorCode` values:
 * `INVALID_INPUT` Would happen if the hands representation mode you passed as a parameter is not supported or if one of the color component is not within the [0-255] range.
 * `INVALID_SERVER_RESPONSE`
 * `FAILURE`
+
+
+## Auto Align For
+Function prototype: `EAutoAlignForErrorCode AutoAlignFor(unsigned short milliseconds)`
+
+Description: Starts auto alignment sequence during a given amount of time.
+
+param milliseconds: The number of milliseconds during which to align. Cannot be more than one minute (60'000 ms), server will respond with a bad parameter otherwise.
+
+Returns one of the following EAutoAlignForErrorCode values:
+
+* `SUCCESS` if the timer could be set
+* `INIT_REQUIRED`
+* `FAILURE`
+* `NO_CONNECTION`
+* `INVALID_SERVER_RESPONSE`
