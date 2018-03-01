@@ -189,6 +189,7 @@ example:
 * 100,  0,   0, 100  = will generate a full red color on the specified key(s)
 *   0,  0, 100,  50  = will generate a blue color with 50% opacity on the specified key(s)
 
+Returns one of the following codes:
 * `SUCCESS`
 * `INIT_REQUIRED`
 * `NO_CONNECTION`
@@ -209,6 +210,7 @@ example:
 * 100,  0,   0, 100  = will generate a full red color on the specified key(s)
 *   0,  0, 100,  50  = will generate a blue color with 50% opacity on the specified key(s) 
 
+Returns one of the following codes:
 * `SUCCESS`
 * `INIT_REQUIRED`
 * `NO_CONNECTION`
