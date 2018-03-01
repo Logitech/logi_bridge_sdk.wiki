@@ -68,7 +68,7 @@ Function prototype: `EInitErrorCode Init(string clientName)`
 
 Description: To be called (MANDATORY) to start a session and will initialize the communication channel with the Bridge runtime. This call is mandatory if the app wants to interact with the runtime for subsequents calls.
 
-It asks for a string parameter 'clientName' which is the name of the client asking to init the BridgeSDK.
+It asks for a string parameter 'clientName' which is the name of the client (ie your app) asking to init the BridgeSDK. Note that in 'clientName' all spacing characters will be stripped. This will be used to sync/separate requests coming to BridgeSDK from different clients.
 
 Returns one of the following EInitErrorCode values:
 
@@ -166,7 +166,7 @@ Returns one of the following `EGetSupportedKeyboardsErrorCode` values:
 Function prototype: `ESetSkinErrorCode SetSkin(string  skinName)`
 
 Description: Tries to set the keyboard skin given the name you provided.
-The list of available skins with their identifier (i.e. unique skin name) is available in section 5.5.
+The list of available skins with their identifier (i.e. unique skin name) is available in section 5.5 of the user manual.
 Returns one of the following `ESetSkinErrorCode` values:
 
 * `SUCCESS`
@@ -179,7 +179,15 @@ Returns one of the following `ESetSkinErrorCode` values:
 ## Set All Keys LED Color
 Function prototype: `ESetAllKeysLEDColorErrorCode SetAllKeysLEDColor(int r, int g, int b, int a)`
 
-Description: This allows to set a specific color for all the keys, like if the key would have a RGB LED below the key (like the real G810). This color will replace the white color on the emissive texture of the keyboard model.
+Description: This allows to set a specific color for all the keys, like if the key would have a RGB LED below the key (like the real G810). The color specified as parameter (r, g, b) will be mixed with the alpha parameter (a) and added on the emissive texture of the keyboard model (which can be from any other color, usually black or white).
+
+parameters: 
+* r, g, b = the color components in (0 - 100) range (percentage).
+* a = alpha value of the requested color in (0 - 100) range (percentage)
+
+example: 
+* 100,  0,   0, 100  = will generate a full red color on the specified key(s)
+*   0,  0, 100,  50  = will generate a blue color with 50% opacity on the specified key(s)
 
 * `SUCCESS`
 * `INIT_REQUIRED`
@@ -191,7 +199,15 @@ Description: This allows to set a specific color for all the keys, like if the k
 ## Set Key LED Color
 Function prototype: `ESetKeyLEDColorErrorCode SetKeyLEDColor(int keycode, int r, int g, int b, int a)`
 
-Description: This allows to set a specific color for a specific key, like if the key would have a RGB LED below the key (like the real G810). This color will replace the white color on the emissive texture of the keyboard model.
+Description: This allows to set a specific color for a specific key, like if the key would have a RGB LED below the key (like the real G810). The color specified as parameter (r, g, b) will be mixed with the alpha parameter (a) and added on the emissive texture of the keyboard model (which can be from any other color, usually black or white).
+
+parameters: 
+* r, g, b = the color components in (0 - 100) range (percentage).
+* a = alpha value of the requested color in (0 - 100) range (percentage)
+
+example: 
+* 100,  0,   0, 100  = will generate a full red color on the specified key(s)
+*   0,  0, 100,  50  = will generate a blue color with 50% opacity on the specified key(s) 
 
 * `SUCCESS`
 * `INIT_REQUIRED`
