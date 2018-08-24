@@ -1,5 +1,5 @@
 <p align="center">
-<img src="https://github.com/Logitech/logi_bridge_sdk/blob/master/documentation/pictures/30oct_main.PNG" width="300">
+<img src="https://github.com/Logitech/logi_bridge_sdk/blob/master/documentation/pictures/logitech-bridge-sm.jpg" width="500">
 </p>
 
 ## Need info ?
