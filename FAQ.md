@@ -1,3 +1,5 @@
+### What HMDs are being supported?
+As of now the Bridge software supports both the **Vive** and the **VivePro** HMD's from HTC.
 
 ### Do I need to install anything?
 * Yes, you can download the latest version of **BRIDGE software** [here](https://github.com/Logitech/logi_bridge_sdk/releases). Decompress the zip file to any folder of your choice and run `Logitech_Bridge.exe` in the software folder. To uninstall the software, simply delete the folder, as all software components are gathered here.
