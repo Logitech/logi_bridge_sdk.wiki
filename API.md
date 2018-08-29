@@ -9,6 +9,8 @@ The Bridge SDK functionality allows to be accessed via API calls. We have simpli
 
 You can replicate all the functionality that you see implemented in [BridgeUI.html](link) file. 
 
+<br>
+
 You can either requests to **read data** with:
 
 `function RequestData(apiCall, onMessageFunc)`
@@ -21,6 +23,8 @@ Where the parameter apiCall can be either:
 - `RequestData("getSkinsList",f);`
 - `RequestData("getTrackedDevices",f);`
 
+
+<br>
 
 Or you want to **write a value** of parameters with this function:
 
