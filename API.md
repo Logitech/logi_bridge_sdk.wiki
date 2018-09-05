@@ -7,7 +7,7 @@ The Bridge SDK functionality allows to be accessed via API calls. We have simpli
 ### Functionality
 ---
 
-You can replicate all the functionality that you see implemented in [BridgeUI.html](link) file. 
+You can replicate all the functionality that you see implemented in BridgeUI.html (in WebUI folder, see zip) file. 
 
 <br>
 
